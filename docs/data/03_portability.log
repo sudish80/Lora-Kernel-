@@ -1,0 +1,6 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# for isa in avx2 generic; do cmake -S . -B build-$isa -DLORA_ISA=$isa > /dev/null && cmake --build build-$isa -j4 > /dev/null && ./build-$isa/test_lora | sed -n '1p;$p'; done
+lora_kernels tests  [isa=avx2, micro-tile 6x16, threads=4]
+ALL TESTS PASSED
+lora_kernels tests  [isa=generic, micro-tile 6x16, threads=4]
+ALL TESTS PASSED
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

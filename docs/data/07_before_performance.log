@@ -1,0 +1,12 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# ./build/before_after naive --csv docs/data/naive.csv
+BEFORE  textbook C++ LoRA layer: plain loops, 1 thread, no SIMD blocking
+        timing: single run
+
+workload                   M     K     N   R |  time (ms)   GFLOP/s |         checksum
+----------------------------------------------------------------------------------------
+forward (decode, 1 tok)     1  4096  4096  16 |      33.08      1.02 |     8.836219e+00
+forward (batch 64)        64  2048  2048  16 |     375.67      1.45 |    -7.698879e+00
+forward (batch 256)      256  2048  2048  16 |    1261.08      1.73 |    -4.829859e+01
+backward (batch 256)     256  2048  2048  16 |   11444.14      0.19 |    -2.115111e+00
+merge adapter into W       0  4096  4096  16 |     135.44      3.96 |    -3.659490e+01
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

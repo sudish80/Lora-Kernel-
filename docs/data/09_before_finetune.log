@@ -1,0 +1,18 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# ./build/finetune_demo --steps 0
+LoRA fine-tuning demo  [lora_kernels, isa=avx512, 4 threads]
+task    : 1024-dim inputs -> 512 class scores. Match a reference layer = frozen W + hidden rank-4 change
+adapter : rank 8, alpha 16 (scale 2.0); trainable 12288 params = 2.34% of W's 524288
+training: 8192 train / 2048 test samples, batch 256, MSE loss, Adam lr 1e-2 (cosine), 0 steps
+
+BEFORE fine-tuning (base model)   top-1 accuracy   9.33%   test MSE 3.083e+00
+
+first 8 test samples   true label | prediction
+  sample 0                   222 |        507  WRONG
+  sample 1                   316 |        100  WRONG
+  sample 2                   484 |        477  WRONG
+  sample 3                   152 |         62  WRONG
+  sample 4                   316 |        157  WRONG
+  sample 5                   201 |        302  WRONG
+  sample 6                   409 |         18  WRONG
+  sample 7                   336 |        336  correct
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

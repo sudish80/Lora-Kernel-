@@ -1,0 +1,12 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# ./build/before_after optimized --csv docs/data/optimized.csv
+AFTER   lora_kernels [isa=avx512, 4 threads]: packed SIMD GEMM, fused LoRA path
+        timing: median of 7 runs after warm-up
+
+workload                   M     K     N   R |  time (ms)   GFLOP/s |         checksum
+----------------------------------------------------------------------------------------
+forward (decode, 1 tok)     1  4096  4096  16 |       0.93     36.56 |     8.836223e+00
+forward (batch 64)        64  2048  2048  16 |       2.74    199.14 |    -7.698878e+00
+forward (batch 256)      256  2048  2048  16 |       5.79    376.54 |    -4.829858e+01
+backward (batch 256)     256  2048  2048  16 |       6.15    360.02 |    -2.115111e+00
+merge adapter into W       0  4096  4096  16 |       3.94    136.16 |    -3.659490e+01
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

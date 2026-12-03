@@ -1,0 +1,23 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# ./build/bench_lora
+lora_kernels benchmark  [isa=avx512, threads=4]  times are medians in ms
+
+Single adapter. merged = plain layer, i.e. LoRA merged into W (the floor for any LoRA forward).
+Overheads are medians of per-round paired ratios against merged.
+    M     K     N   R |   merged    fused  unfused | fused  unfused | fwd GF/s |      bwd  bwd GF/s
+                      |                           |  vs merged     |          |
+    1  4096  4096  16 |    0.789    0.781    0.804 |   +1.5%   +2.9% |    43.3 |    1.366    24.9
+    4  4096  4096  16 |    1.048    1.108    1.227 |   +2.9%   +2.9% |   122.0 |    2.011    67.8
+   16  4096  4096  16 |    6.532    6.785    6.361 |   +4.8%   +3.9% |    79.7 |    7.694    70.9
+   64  4096  4096  16 |   10.801   11.042   11.555 |   +4.6%   +8.9% |   196.0 |   12.317   177.1
+  256  4096  4096  16 |   28.251   28.811   29.058 |   +1.2%   +0.3% |   300.5 |   34.117   255.7
+  512  4096  4096  16 |   52.837   49.606   52.824 |   -0.5%   +1.1% |   349.0 |   59.384   293.8
+  512  4096  4096  64 |   46.050   49.051   49.294 |   +6.7%   +2.7% |   361.2 |   53.218   343.0
+  512  4096 11008  16 |  138.273  135.127  137.259 |   +2.3%   +2.1% |   343.5 |  156.915   297.4
+ 2048  4096  4096  16 |  180.354  184.806  183.685 |   +1.9%   +2.2% |   374.8 |  194.514   358.8
+
+Multi-adapter serving (S-LoRA / Punica style): one batch, segments cycling through adapters.
+    M     K     N   R  ads  rows/seg |  base only   multi | overhead
+   32  4096  4096  16    8      1 |    8.021    8.369 |   +4.6%
+  256  4096  4096  16    8      1 |   27.043   28.567 |   +5.9%
+  512  4096  4096  16    4    128 |   50.866   55.127 |   +8.2%
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

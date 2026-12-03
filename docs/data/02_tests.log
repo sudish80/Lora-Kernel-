@@ -1,0 +1,14 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# ./build/test_lora
+lora_kernels tests  [isa=avx512, micro-tile 12x32, threads=4]
+  gradient formulas vs finite differences: max |diff| = 2.25e-10
+  gemm engine: 282 randomised cases (shapes, transposes, 1-2 terms, bias, accumulate, strides)
+  forward (fused + unfused): 15 shapes incl. decode (M<=4), rank 0..64, K tail blocks
+  backward (dX, dA, dB, dbias, recompute, accumulate): 6 shapes
+  merge / unmerge: merged-vs-LoRA forward max diff 7.63e-06
+  multi-adapter: GEMM segments, gathered small segments, base-only rows, empty segments
+  lora_sgemm: all four transpose combinations
+  API argument validation
+  determinism across thread counts (1, 3, 4)
+721 checks, 0 failed; worst passing error = 0.174 of its bound
+ALL TESTS PASSED
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

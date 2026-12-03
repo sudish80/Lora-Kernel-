@@ -1,0 +1,34 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# rm -rf build
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# cmake -S . -B build -DLORA_ISA=native
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX 
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/lora_kernels/build
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# cmake --build build -j4
+[  8%] [32mBuilding CXX object CMakeFiles/lora_kernels_obj.dir/src/gemm.cpp.o[0m
+[ 16%] [32mBuilding CXX object CMakeFiles/lora_kernels_obj.dir/src/lora.cpp.o[0m
+[ 16%] Built target lora_kernels_obj
+[ 25%] [32m[1mLinking CXX static library liblora_kernels.a[0m
+[ 33%] [32m[1mLinking CXX shared library liblora_kernels.so[0m
+[ 33%] Built target lora_kernels
+[ 33%] Built target lora_kernels_shared
+[ 41%] [32mBuilding CXX object CMakeFiles/test_lora.dir/tests/test_lora.cpp.o[0m
+[ 50%] [32mBuilding CXX object CMakeFiles/bench_lora.dir/bench/bench_lora.cpp.o[0m
+[ 58%] [32mBuilding CXX object CMakeFiles/before_after.dir/bench/before_after.cpp.o[0m
+[ 66%] [32mBuilding CXX object CMakeFiles/finetune_demo.dir/examples/finetune_demo.cpp.o[0m
+[ 75%] [32m[1mLinking CXX executable finetune_demo[0m
+[ 75%] Built target finetune_demo
+[ 83%] [32m[1mLinking CXX executable bench_lora[0m
+[ 91%] [32m[1mLinking CXX executable before_after[0m
+[ 91%] Built target bench_lora
+[ 91%] Built target before_after
+[100%] [32m[1mLinking CXX executable test_lora[0m
+[100%] Built target test_lora
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

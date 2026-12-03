@@ -1,0 +1,16 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# python3 python/check_numpy.py
+lora_kernels via ctypes  [isa=avx512]
+  M=   1 K= 4096 N= 4096 R= 16  Y 2.2e-07  T 2.0e-07  dB 2.3e-07  dA 9.2e-07  dX 2.4e-06  dbias 0.0e+00
+  M=   7 K=  333 N=  190 R=  8  Y 9.0e-08  T 9.3e-08  dB 1.0e-07  dA 2.9e-07  dX 5.0e-07  dbias 6.8e-08
+  M=  64 K= 1024 N=  768 R= 32  Y 1.4e-06  T 1.1e-06  dB 6.2e-07  dA 6.3e-07  dX 1.3e-06  dbias 2.9e-07
+  M= 300 K=  512 N= 1000 R=  4  Y 1.4e-06  T 8.3e-07  dB 8.4e-07  dA 5.6e-07  dX 1.3e-06  dbias 5.1e-07
+  merge 1.7e-07  unmerge 5.6e-07  multi-adapter 3.4e-07
+  OK: worst relative error vs float64 NumPy = 2.4e-06
+
+  same LoRA layer, median ms     lora_kernels   NumPy/OpenBLAS   speed-up
+  forward  M=   1 K=4096 N=4096 R=16       1.203            1.125     0.93x
+  forward  M=   4 K=4096 N=4096 R=16       1.658            3.509     2.12x
+  forward  M=  64 K=4096 N=4096 R=16      12.985           11.112     0.86x
+  forward  M= 512 K=4096 N=4096 R=16      46.986           46.581     0.99x
+  backward M= 512 K=4096 N=4096 R=16      56.937           41.758     0.73x
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 

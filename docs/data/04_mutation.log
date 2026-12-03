@@ -1,0 +1,15 @@
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# tests/mutation_test.sh
+#   planted bug                                  result     failing checks
+----------------------------------------------------------------------------
+1   bias skipped in micro-kernel                 CAUGHT     142
+2   scale (alpha) ignored when packing A         CAUGHT     218
+3   k-block boundary off by one                  CAUGHT     304
+4   SIMD tail (n % W) dropped in dot path        CAUGHT     44
+5   scale ignored in small-M axpy path           CAUGHT     23
+6   dB computed without scale                    CAUGHT     13
+7   multi-adapter uses adapter 0's B             CAUGHT     3
+8   edge tile copies one column too few          CAUGHT     301
+9   B panel padded with 1.0 instead of 0.0       no effect  0 (equivalent: value is discarded)
+----------------------------------------------------------------------------
+8 of 9 planted bugs caught; 0 real bug(s) missed
+[1;32mroot@vm[0m:[1;34m/home/user/lora_kernels[0m# 
